@@ -21,16 +21,17 @@
 "    USE OR OTHER DEALINGS IN THE SOFTWARE.
 " }}}
 
-" Safely adjust to file type to not include `guile` more than once
+" Safely adjust to file type to not include `owl` more than once
 function! s:adjust_ft()
 	for l:ft in split(&filetype, '\v\.')
-		if l:ft == 'guile'
+		if l:ft == 'owl'
 			return
 		endif
 	endfor
-	let &ft.='.guile'
+	let &ft.='.owl'
 endfunction
 
 augroup filetypedetect
-	autocmd BufRead,BufNewFile *scm if guile#detect() | call s:adjust_ft() | endif
+	autocmd BufRead,BufNewFile *scm if owl#detect() | call s:adjust_ft() call nvim_echo([["hii"]],v:true,[]) | endif
 augroup end
+

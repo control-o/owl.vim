@@ -22,20 +22,20 @@
 " }}}
 
 " -----------------------------------------------------------------------------
-"   Detect whether the file is a Guile file.
+"   Detect whether the file is a owl file.
 "
-" Try to find Guile-specific forms, e.g. the Guile shebang or a define-module
+" Try to find owl-specific forms, e.g. the owl shebang or a define-library
 " expression.
 " -----------------------------------------------------------------------------
-function! guile#detect()
-	" Guile uses the shebang in the first line
-	if getline(1) =~? '\v^#!.*[Gg]uile'
+function! owl#detect()
+	" owl uses the shebang in the first line
+	if getline(1) =~? '\v^#!.*ol'
 		return 1
 	endif
 	" Search for a module definition
 	let l:save_cursor = getcurpos()
 	call cursor(1, 1)
-	if search('\v\(\s*(define-module|use-modules)\s*\(', 'c', 0, 1000)
+	if search('\v\(\s*(import|define-library)\s*\(', 'c', 0, 1000)
 		return 1
 	endif
 	call setpos('.', l:save_cursor)
