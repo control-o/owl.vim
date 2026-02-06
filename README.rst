@@ -33,8 +33,9 @@ License
 #######
 
 Released under the MIT (Expat) license, see the COPYING_ file for details.
-
+Originally forked from `guile.vim`_
 
 .. ----------------------------------------------------------------------------
 .. _Owl Lisp: https://haltp.org/posts/owl.html
 .. _COPYING: COPYING.txt
+.. _guile.vim: https://gitlab.com/HiPhish/guile.vim
